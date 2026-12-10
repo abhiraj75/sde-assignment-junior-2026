@@ -18,7 +18,7 @@ python -m solution ingest data/drop_1
 python -m solution ingest data/drop_2                  # or: ingest data/drop_1 data/drop_2
 python -m solution report --out reports/
 
-pytest                                                 # 51 tests, < 1 s
+pytest                                                 # 52 tests, < 1 s
 ```
 `--db PATH` sets the SQLite file (default `ledger.db`). Keep the same `AU_SECRET` for every run against one database.
 
