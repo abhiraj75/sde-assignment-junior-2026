@@ -40,7 +40,7 @@ The design decisions are mine. Each one came out of comparing the options with C
 ## How I verified AI-generated code
 | Check | Result |
 |---|---|
-| `pytest`: unit tests for the parsers and rules | 51 tests passing |
+| `pytest`: unit tests for the parsers and rules | 52 tests passing |
 | Hand-written fixture, with the expected output for all 5 files worked out by hand from the spec | Matches |
 | Independent re-implementation of the spec, diffed against our reports | Identical on seeds 42, 7 and 123 and on the large dataset |
 | Deliberately broken rules (sets beating overrides, never skipping known files) | Tests failed, as they should |
