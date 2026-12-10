@@ -137,7 +137,7 @@ def ingest_leads_file(conn: sqlite3.Connection, path: Path, schema: Schema, sha:
     """Validate each row: reject it, or create/merge its lead."""
     batch_id = path.stem
     counts = {"rows_total": 0, "rows_rejected": 0, "rows_merged": 0, "field_warnings": 0}
-    with path.open(encoding="utf-8-sig", newline="") as f:
+    with path.open(encoding="utf-8-sig", errors="replace", newline="") as f:  # bad bytes -> U+FFFD
         reader = csv.reader(f)
         header = next(reader, [])
         header_map = schema.header_map()

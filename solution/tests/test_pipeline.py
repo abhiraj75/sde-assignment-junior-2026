@@ -122,6 +122,14 @@ def test_ledger_is_append_only(tmp_path: Path, fixture_drops: list[Path]):
             conn.execute(sql)
 
 
+def test_invalid_utf8_in_lead_file_does_not_crash(tmp_path: Path):
+    path = tmp_path / "drop_1/leads/motor_renewal/batch_001.csv"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"customer_name,phone,policy_number\n\xff\xfeAsha,9876543210,P1\n")
+    reports = run(tmp_path / "db.sqlite", tmp_path / "out", [tmp_path / "drop_1"])
+    assert reports["lead_report.csv"].count("\n") == 2  # header + the one lead
+
+
 def test_split_together_and_rerun_give_identical_reports(tmp_path: Path):
     data = tmp_path / "data"
     subprocess.run([sys.executable, str(REPO / "assignment-a-data/tools/generate_data.py"),
